@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Traffic Analytics Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: auto; }
+        .cards { display: flex; gap: 20px; margin-bottom: 20px; }
+        .card { background: white; padding: 20px; border-radius: 8px; flex: 1; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .card h3 { margin: 0; color: #666; font-size: 14px; }
+        .card p { font-size: 28px; font-weight: bold; margin: 10px 0 0; color: #333; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Website Traffic Analytics</h1>
+        <button onclick="loadStats()" style="padding: 8px 15px; margin-bottom: 15px; cursor: pointer;">🔄 Refresh Data</button>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total Pageviews (कुल पेज व्यूज)</h3>
+                <p id="totalViews">0</p>
+            </div>
+            <div class="card">
+                <h3>Unique Visitors (नए विजिटर्स)</h3>
+                <p id="uniqueVisitors">0</p>
+            </div>
+        </div>
+
+        <h3>Top Pages (सबसे ज्यादा देखे गए पेज)</h3>
+        <table>
+            <thead><tr><th>Page URL</th><th>Views</th></tr></thead>
+            <tbody id="topPagesTable"></tbody>
+        </table>
+
+        <h3>Recent Live Activity (हाल की गतिविधि)</h3>
+        <table>
+            <thead><tr><th>Event</th><th>Page</th><th>Device</th><th>Visitor ID</th><th>Time</th></tr></thead>
+            <tbody id="recentTable"></tbody>
+        </table>
+    </div>
+
+    <script>
+        async function loadStats() {
+            const res = await fetch('/api/stats');
+            const data = await res.json();
+
+            document.getElementById('totalViews').innerText = data.overview.totalViews || 0;
+            document.getElementById('uniqueVisitors').innerText = data.overview.uniqueVisitors || 0;
+
+            const pagesHtml = data.topPages.map(p => `<tr><td>${p.page_url}</td><td>${p.views}</td></tr>`).join('');
+            document.getElementById('topPagesTable').innerHTML = pagesHtml;
+
+            const recentHtml = data.recentEvents.map(e => `
+                <tr>
+                    <td><b>${e.event_type}</b></td>
+                    <td>${e.page_url}</td>
+                    <td>${e.device}</td>
+                    <td>${e.visitor_id}</td>
+                    <td>${e.timestamp}</td>
+                </tr>
+            `).join('');
+            document.getElementById('recentTable').innerHTML = recentHtml;
+        }
+
+        loadStats();
+        setInterval(loadStats, 5000); // Auto-refresh every 5 seconds
+    </script>
+</body>
+</html>

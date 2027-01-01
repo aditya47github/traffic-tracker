@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Test Website</title>
+    <!-- Embed your tracker script here -->
+    <script src="http://localhost:3000/tracker.js"></script>
+</head>
+<body style="font-family: sans-serif; padding: 40px;">
+    <h1>Welcome to My Demo Website</h1>
+    <p>Opening this page automatically records a <b>pageview</b> in your analytics database!</p>
+    
+    <button onclick="window.trackCustomEvent('signup_button_click'); alert('Click tracked!')" style="padding: 10px 20px; font-size: 16px;">
+        Click Me to Track Custom Event
+    </button>
+</body>
+</html>
