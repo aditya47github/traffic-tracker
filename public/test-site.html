@@ -3,18 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <title>My Test Website</title>
-    <!-- Embed your tracker script here -->
-    <!-- <script src="http://localhost:3000/tracker.js"></script> -->
-    <script src="https://onrender.com"></script>
-
-
+    <script src="/tracker.js"></script>
 </head>
 <body style="font-family: sans-serif; padding: 40px;">
     <h1>Welcome to My Demo Website</h1>
-    <p>Opening this page automatically records a <b>pageview</b> in your analytics database!</p>
-    
-    <button onclick="window.trackCustomEvent('signup_button_click'); alert('Click tracked!')" style="padding: 10px 20px; font-size: 16px;">
-        Click Me to Track Custom Event
+    <p>यह पेज खुलते ही आपके डैशबोर्ड में 1 View जुड़ जाएगा!</p>
+    <button onclick="window.trackCustomEvent('button_click'); alert('Click tracked!')" style="padding: 10px 20px;">
+        Click Me to Test
     </button>
 </body>
 </html>
