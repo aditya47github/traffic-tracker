@@ -1,5 +1,5 @@
 (function() {
-    const ENDPOINT = 'https://my-traffic-tracker.onrender.com';
+    const ENDPOINT = 'https://onrender.com';
 
     // 1. Generate or get Unique Visitor ID (यूजर की पहचान के लिए ID)
     let visitorId = localStorage.getItem('my_tracker_vid');
